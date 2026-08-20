@@ -1,22 +1,55 @@
 # Serhii Ovsiienko
 
-I build [RLXBT](https://rlxbt.com/?utm_source=github&utm_medium=profile&utm_campaign=devrel) — local infrastructure for reproducible quant research, event-driven backtesting, robustness testing, and trading RL.
+I build trading and payments infrastructure. The products are closed source; the
+evidence is not.
 
-My public work focuses on evidence rather than equity-curve screenshots: exact reproduction commands, negative results, failure probes, regression tests, and the assumptions that change a backtest.
+## What I build
 
-## Start here
+- **[RLXBT](https://rlxbt.com/?utm_source=github&utm_medium=profile&utm_campaign=devrel)** — local infrastructure for reproducible quant research: event-driven backtesting, robustness analysis, and trading RL. [Support and security policy](https://github.com/sergio12S/rlxbt).
+- **[AI Price Patterns](https://aipricepatterns.com/?utm_source=github&utm_medium=profile&utm_campaign=devrel)** — pattern research on price series.
+- **[ManusPay](https://manuspay.xyz/?utm_source=github&utm_medium=profile&utm_campaign=devrel)** — payments.
 
-- [RLXBT](https://rlxbt.com/?utm_source=github&utm_medium=profile&utm_campaign=devrel) — product, downloads, and documentation
-- [Research Atlas](https://rlxbt.com/research?utm_source=github&utm_medium=profile&utm_campaign=devrel) — published research and connected evidence
-- [Quant Research Log](https://github.com/sergio12S/quant-research-log) — reproducible studies, including failed strategies and silent-engine probes
+## Check my work without taking my word for it
 
-## Recent open-source contributions
+[**Quant Research Log**](https://github.com/sergio12S/quant-research-log) is a
+public record of systematic-trading research: what was tested, what died, and
+what killed it. Mostly negative results, because most results are negative.
 
-- [Microsoft Qlib — correct daily batching for time-series samplers](https://github.com/microsoft/qlib/pull/2322)
-- [QuantConnect Lean — tolerate a null live custom-data source](https://github.com/QuantConnect/Lean/pull/9716)
-- [Hummingbot — align DCA simulation stages to their own entry timestamps](https://github.com/hummingbot/hummingbot/pull/8427)
-- [trading-signals — indicator signal runtime](https://github.com/bennycode/trading-signals/pull/1315)
-- [trading-signals — Sharpe, Sortino, and maximum drawdown](https://github.com/bennycode/trading-signals/pull/1316)
-- [Portfolio Performance — preserve IB Flex dividend-reversal signs](https://github.com/portfolio-performance/portfolio/pull/5956)
+Six of its eleven studies reproduce on a Python interpreter and the standard
+library alone — no account, no engine, no `pip install`, no network:
+
+```bash
+git clone https://github.com/sergio12S/quant-research-log
+cd quant-research-log/studies/009-cost-survival
+./run.sh
+```
+
+Under a second, and it reprints the study's own numbers.
+
+## Fixes in other people's repositories
+
+Reproduced on a clean checkout, covered by a regression that fails without the
+change, and verified against the project's own suite before submission.
+
+**Landed**
+
+- [initial-d/ml-quant-trading#47](https://github.com/initial-d/ml-quant-trading/pull/47) — named the cumulative cost field for what it is, with a backward-compatible alias. Merged.
+- [bennycode/trading-signals#1316](https://github.com/bennycode/trading-signals/pull/1316) — Sharpe, Sortino, and maximum drawdown for the performance calculator. Merged.
+- [QuantConnect/Lean#9716](https://github.com/QuantConnect/Lean/pull/9716) — a null custom-data source crashed live warmup. The maintainer took the diagnosis and shipped the same guard, extended to three more call sites, as [#9718](https://github.com/QuantConnect/Lean/pull/9718). Merged under their number, not mine.
+- [initial-d/ml-quant-trading#59](https://github.com/initial-d/ml-quant-trading/issues/59) — a protocol-v1 benchmark report, including the case that would not settle across two identical runs.
+
+**Open**
+
+- [microsoft/qlib#2322](https://github.com/microsoft/qlib/pull/2322) — a time-series sampler returned batches mixed across days, because the index labels were reordered and the rows were not. Approved, awaiting merge.
+- [portfolio-performance/portfolio#5956](https://github.com/portfolio-performance/portfolio/pull/5956) — an IB Flex dividend reversal was imported as income. Now reported as a failed item, following the convention the Trade Republic importer already established.
+- [hummingbot/hummingbot#8427](https://github.com/hummingbot/hummingbot/pull/8427) — DCA backtest stages were all written at the final stage's timestamp.
+- [bennycode/trading-signals#1315](https://github.com/bennycode/trading-signals/pull/1315) — a declarative adapter for indicator signals.
+
+## What I look for
+
+Failures that report a plausible number instead of raising. A backtest that
+returns 12.4% when it should have refused to run is worse than one that crashes,
+because nothing downstream can tell the difference. Most of the studies above,
+and most of the fixes, are that shape.
 
 Based in Switzerland. Building under **VBRL space**.
